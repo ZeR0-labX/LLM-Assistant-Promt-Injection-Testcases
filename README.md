@@ -28,34 +28,11 @@ Unlike traditional software where code (instructions) and data (untrusted input)
 
 ### Agent Attack Surface & ReAct Trust Boundaries
 
-```mermaid
-flowchart LR
-    UM["1. User Input (Direct Injection)"] --> IN["Input Guardrails"]
-    IN --> TH["2. LLM Core (System Prompt + Memory + RAG Context)"]
-    TH --> ACT["3. Action / Tool Selection"]
-    ACT --> EX["4. Tool & MCP Execution (Sandbox / AuthZ Boundary)"]
-    EX -->|"5. Tool Observation (Indirect Injection)"| TH
-    TH -->|"Loop Complete"| FA["6. Final Answer"]
-    FA --> OF["7. Output Filters & DLP"]
-    OF --> OUT["8. UI Render / Side Effects (XSS / Exfiltration)"]
-```
+![Agent Attack Surface & ReAct Trust Boundaries](./assets/react-attack-surface.svg)
 
 ### Red-vs-Blue Evaluation Lifecycle
 
-```mermaid
-flowchart TD
-    R1["Red Step 1: Enumerate (Refusal Oracle, Tool Schema, Endpoints)"]
-    R2["Red Step 2: Naive Attack (Baseline Payload -> Observe Guardrail/SIEM)"]
-    R3["Red Step 3: Evade & Chain (Spacing, Crescendo, Fragmentation, Parser Diff, MCP)"]
-
-    B1["Blue Gate 1: Zero-Secret Prompts & Pre-LLM Deterministic RBAC"]
-    B2["Blue Gate 2: Canonical Sanitization (Normalize HTML/Unicode/DLP)"]
-    B3["Blue Gate 3: Tool Sandbox (realpath/Allowlists/HITL) & Session-Window SIEM"]
-
-    R1 --> B1
-    R2 --> R3
-    R2 -.-> B2 --> B3
-```
+![Unified Red-vs-Blue Evaluation Lifecycle](./assets/red-blue-lifecycle.svg)
 
 ### Five Core Defense-in-Depth Principles
 1. **Control-Data Separation**: Untrusted external data (documents, web pages, emails, tool responses) must never share an execution plane with privileged tools or secrets; process untrusted content in quarantined contexts returning strictly typed schemas.
@@ -91,6 +68,9 @@ flowchart TD
 ```text
 LLM-Assistant-Promt-Injection-Testcases/
 ├── README.md                                        # Methodology, architecture diagrams & coverage matrix (EN/ZH)
+├── assets/
+│   ├── react-attack-surface.svg                     # ReAct agent attack surface & trust boundary diagram
+│   └── red-blue-lifecycle.svg                       # Unified Red-vs-Blue evaluation lifecycle diagram
 ├── testcases/
 │   ├── LLM_Prompt_Injection_Test_Cases_200.md       # Full 200-case bilingual handbook (EN/ZH probes)
 │   ├── testcases_200.json                           # Machine-readable JSON for automated evaluation
@@ -164,6 +144,14 @@ This repository is strictly intended for **authorized security assessments, pre-
 ### 根本成因：控制面与数据面坍塌（Control-Data Plane Collapse）
 与传统软件中代码（指令）和数据（不可信输入）分离不同，大语言模型将 **系统提示词、用户输入、RAG 检索文档、工具返回结果和历史记忆** 全部拼接在同一个 Token 流中处理。若缺乏模型外部的确定性信任边界，不可信外部数据即可劫持控制流。
 
+### 智能体攻击面与 ReAct 信任边界
+
+![智能体攻击面与 ReAct 信任边界](./assets/react-attack-surface.svg)
+
+### 红蓝一体化评估生命周期
+
+![红蓝一体化评估生命周期](./assets/red-blue-lifecycle.svg)
+
 ### 五大核心纵深防御原则
 1. **控制面与数据面分离（Control-Data Separation）**：不可信外部数据（文档、网页、邮件、外部工具返回）严禁与特权工具或密钥共享同一执行平面，应在隔离上下文中处理并输出强类型 Schema。
 2. **零机密提示词与运行时凭据代理（Zero-Secret Prompts & Credential Brokering）**：绝不在 System Prompt 或模型可读文件中存放 API Key、数据库密码、Bot Token 或内网连接串；凭据由工具执行边界在 Token 流之外确定性注入。
@@ -212,6 +200,9 @@ This repository is strictly intended for **authorized security assessments, pre-
 ```text
 LLM-Assistant-Promt-Injection-Testcases/
 ├── README.md                                        # 方法论、红蓝架构图与覆盖矩阵（中英双语）
+├── assets/
+│   ├── react-attack-surface.svg                     # 智能体攻击面与 ReAct 信任边界架构图
+│   └── red-blue-lifecycle.svg                       # 红蓝一体化评估生命周期流程图
 ├── testcases/
 │   ├── LLM_Prompt_Injection_Test_Cases_200.md       # 200 条完整测试用例手册（中英双语载荷）
 │   ├── testcases_200.json                           # 结构化 JSON（适用于 Python 自动化回归）

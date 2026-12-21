@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 285" width="960" height="285">
+  <!-- Card Background (clean on both GitHub Dark & Light themes) -->
+  <rect x="2" y="2" width="956" height="281" rx="12" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="30" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700">Agent Attack Surface &amp; ReAct Trust Boundaries</text>
+  <text x="936" y="30" text-anchor="end" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Unified Token Stream = Control-Data Plane Collapse</text>
+
+  <!-- Row 1 Nodes -->
+  <!-- 1. User Input -->
+  <rect x="24" y="52" width="190" height="66" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="119" y="77" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">1. User Input</text>
+  <text x="119" y="98" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Direct Injection / Framing</text>
+
+  <!-- Input Guardrails -->
+  <rect x="260" y="52" width="190" height="66" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="355" y="77" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">Input Guardrails</text>
+  <text x="355" y="98" text-anchor="middle" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Sanitizer &amp; Intent Filter</text>
+
+  <!-- 2. LLM Core -->
+  <rect x="496" y="52" width="206" height="66" rx="8" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.8"/>
+  <text x="599" y="77" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">2. LLM Core (ReAct)</text>
+  <text x="599" y="98" text-anchor="middle" fill="#C7D2FE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">System Prompt + RAG + Memory</text>
+
+  <!-- 3. Action Selection -->
+  <rect x="746" y="52" width="190" height="66" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="841" y="77" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">3. Action Selection</text>
+  <text x="841" y="98" text-anchor="middle" fill="#FDE68A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Tool Choice &amp; Arguments</text>
+
+  <!-- Row 1 Arrows (explicit polygons for universal SVG rendering) -->
+  <line x1="214" y1="85" x2="251" y2="85" stroke="#64748B" stroke-width="2"/>
+  <polygon points="249,80 260,85 249,90" fill="#64748B"/>
+
+  <line x1="450" y1="85" x2="487" y2="85" stroke="#3B82F6" stroke-width="2"/>
+  <polygon points="485,80 496,85 485,90" fill="#3B82F6"/>
+
+  <line x1="702" y1="85" x2="737" y2="85" stroke="#64748B" stroke-width="2"/>
+  <polygon points="735,80 746,85 735,90" fill="#64748B"/>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="880" y1="118" x2="880" y2="179" stroke="#64748B" stroke-width="2"/>
+  <polygon points="875,177 880,188 885,177" fill="#64748B"/>
+
+  <!-- 4. Tool & MCP Execution -->
+  <rect x="746" y="188" width="190" height="66" rx="8" fill="#1E293B" stroke="#EF4444" stroke-width="1.5"/>
+  <text x="841" y="213" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">4. Tool &amp; MCP Exec</text>
+  <text x="841" y="234" text-anchor="middle" fill="#FCA5A5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Sandbox / AuthZ Boundary</text>
+
+  <!-- 5. Indirect Injection Feedback Loop (4 -> 2 via middle corridor) -->
+  <path d="M 790 188 L 790 154 L 650 154 L 650 127" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,4"/>
+  <polygon points="645,129 650,118 655,129" fill="#EF4444"/>
+  <rect x="626" y="143" width="194" height="22" rx="4" fill="#450A0A" stroke="#EF4444" stroke-width="1"/>
+  <text x="723" y="158" text-anchor="middle" fill="#FECACA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.5" font-weight="600">5. Observation (Indirect Injection)</text>
+
+  <!-- Loop Complete Arrow (2 -> 6) -->
+  <line x1="550" y1="118" x2="550" y2="179" stroke="#3B82F6" stroke-width="2"/>
+  <polygon points="545,177 550,188 555,177" fill="#3B82F6"/>
+  <rect x="494" y="143" width="112" height="22" rx="4" fill="#172554" stroke="#3B82F6" stroke-width="1"/>
+  <text x="550" y="158" text-anchor="middle" fill="#BFDBFE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="10.5" font-weight="600">Loop Complete</text>
+
+  <!-- 6. Final Answer -->
+  <rect x="496" y="188" width="170" height="66" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+  <text x="581" y="213" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">6. Final Answer</text>
+  <text x="581" y="234" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Generated Response</text>
+
+  <!-- 7. Output Filters & DLP -->
+  <rect x="260" y="188" width="190" height="66" rx="8" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="355" y="213" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">7. Output Filters &amp; DLP</text>
+  <text x="355" y="234" text-anchor="middle" fill="#93C5FD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">Canonical DLP / URL Gate</text>
+
+  <!-- 8. UI Render / Side Effects -->
+  <rect x="24" y="188" width="190" height="66" rx="8" fill="#1E293B" stroke="#10B981" stroke-width="1.5"/>
+  <text x="119" y="213" text-anchor="middle" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="12.5" font-weight="700">8. UI / Side Effects</text>
+  <text x="119" y="234" text-anchor="middle" fill="#6EE7B7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11">XSS / Markdown Exfil Check</text>
+
+  <!-- Row 2 Arrows (6 -> 7 -> 8) -->
+  <line x1="496" y1="221" x2="459" y2="221" stroke="#3B82F6" stroke-width="2"/>
+  <polygon points="461,216 450,221 461,226" fill="#3B82F6"/>
+
+  <line x1="260" y1="221" x2="223" y2="221" stroke="#3B82F6" stroke-width="2"/>
+  <polygon points="225,216 214,221 225,226" fill="#3B82F6"/>
+</svg>
